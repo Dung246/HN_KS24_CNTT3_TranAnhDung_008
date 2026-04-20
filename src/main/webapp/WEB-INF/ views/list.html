@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách</title>
+    <link href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="container mt-4">
+
+<h2>Danh sách động vật</h2>
+
+<a href="/add" class="btn btn-primary mb-3">Thêm</a>
+
+<div th:if="${#lists.isEmpty(animals)}">
+    Chưa có động vật
+</div>
+
+<table class="table table-bordered" th:if="${!#lists.isEmpty(animals)}">
+    <thead>
+    <tr>
+        <th>Tên</th>
+        <th>Chủng loai</th>
+        <th>Tuổi</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="m : ${animals}">
+        <td th:text="${m.name}"></td>
+        <td th:text="${m.species}"></td>
+        <td>
+            <a th:href="@{/edit/{id}(id=${m.id})}" class="btn btn-warning">Edit</a>
+            <a th:href="@{/delete/{id}(id=${m.id})}"
+               onclick="return confirm('Xóa?')"
+               class="btn btn-danger">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

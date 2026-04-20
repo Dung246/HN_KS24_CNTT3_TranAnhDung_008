@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý nhân sự dự án</title>
+    <!-- Bootstrap -->
+    <link href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .avatar {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body class="container mt-4">
+
+<h2 class="mb-4 text-center">Quản lí động vật</h2>
+
+<form method="get" action="/search" class="row mb-4">
+
+    <div class="col-md-4">
+        <input type="text" name="keyword" class="form-control"
+               placeholder="Tìm theo id">
+    </div>
+
+    <div class="col-md-3">
+        <select name="position" class="form-control">
+            <option value="">-- Quản lí động vật--</option>
+            <option>STT</option>
+            <option>Name</option>
+            <option>Species</option>
+            <option>Age</option>
+            <option>Image</option>
+            <option>Action</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <button class="btn btn-primary"> Tìm kiếm</button>
+        <a href="/" class="btn btn-secondary">Reset</a>
+    </div>
+
+</form>
+
+<!--ADD -->
+<div class="mb-3 text-end">
+    <a href="/add" class="btn btn-success"> Thêm động vật</a>
+</div>
+
+<!-- EMPTY -->
+<div th:if="${#lists.isEmpty(animals)}" class="alert alert-warning text-center">
+    Hiện chưa có động vật nào có ỏ trong vườn thú.
+</div>
+
+<!--  TABLE -->
+<table class="table table-bordered table-hover text-center align-middle"
+       th:if="${!#lists.isEmpty(animals)}">
+
+    <thead class="table-dark">
+    <tr>
+        <th>Avatar</th>
+        <th>Họ tên</th>
+        <th>Chủng loài</th>
+        <th>Tuổi</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="m : ${animals}">
+        <!-- INFO -->
+        <td th:text="${m.name}"></td>
+        <td th:text="${m.species}"></td>
+        <td>
+            <span class="badge bg-info text-dark" th:text="${m.age}"></span>
+        </td>
+        <td th:text="${m.animalImage}"></td>
+
+        <!-- Action -->
+        <td>
+            <a th:href="@{/edit/{id}(id=${m.id})}" class="btn btn-warning btn-sm">Sửa</a>
+            <a th:href="@{/delete/{id}(id=${m.id})}" class="btn btn-danger btn-sm"
+               onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa
+            </a>
+        </td>
+
+    </tr>
+    </tbody>
+
+</table>
+
+</body>
+</html>
